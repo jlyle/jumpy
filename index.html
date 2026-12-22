@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jumpymouse game and app development</title>
+<meta name="description" content="Jumpymouse is a veteran-owned studio developing games and apps for Android, Linux and the web.">
+<meta property="og:title" content="Jumpymouse game and app development">
+<meta property="og:description" content="Games and apps for Android, Linux and the web, from a veteran-owned studio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd23f'/%3E%3Ccircle cx='9' cy='11' r='6' fill='%23321a42'/%3E%3Ccircle cx='23' cy='11' r='6' fill='%23321a42'/%3E%3Ccircle cx='16' cy='19' r='9' fill='%23321a42'/%3E%3Ccircle cx='16' cy='25' r='2.4' fill='%23ff7d94'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600;800&display=swap">
+<style>
+/* Cheese yellow leads, plum supports, ear pink is the accent */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1f102a);--ink:light-dark(#321a42,#f7eefb);--soft:light-dark(#66517a,#c9b6d6);--line:light-dark(#321a42,#6d5180);
+--sky:light-dark(#ffd23f,#321a42);--hill:light-dark(#ffc21a,#43265a);--ground:light-dark(#f09a00,#ffc21a);--hole:light-dark(#d47f00,#e09a00);--mouse:light-dark(#321a42,#eadcf3);--eye:light-dark(#fff,#321a42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,48px);font-weight:800}h3{font-size:26px;font-weight:800}
+p{margin:0;max-width:62ch}a{color:inherit}
+.band{padding:clamp(52px,7vw,96px) max(5vw,18px)}.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:8px;border:2px solid var(--ink);background:none;color:var(--ink);font:600 17px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.fill{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid #ff5f7c;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sky)}
+.top{padding:18px max(5vw,18px) 0}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}
+nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:600}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.logo{font:800 25px Gabarito,sans-serif;gap:10px;margin-right:auto}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:22px 48px;align-items:end;padding:clamp(30px,5vw,64px) 0 8px}
+h1{font-size:clamp(38px,6vw,68px);font-weight:800}
+.intro p{font-size:19px}.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.stage{position:relative}
+canvas{display:block;width:100%;height:clamp(270px,38vh,360px);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.play{position:absolute;right:max(5vw,18px);bottom:16px;display:flex;align-items:center;gap:14px;color:#321a42;font-weight:600}
+.play .btn{background:#321a42;border-color:#321a42;color:#fff;touch-action:manipulation}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}nav{gap:0 20px}.logo{flex-basis:100%}}
+</style>
+<header class="hero">
+<div class="top"><div class="in">
+<nav aria-label="Main">
+<a class="logo" href="#top" id="top"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><g fill="var(--mouse)"><circle cx="8" cy="10" r="7"/><circle cx="24" cy="10" r="7"/><circle cx="16" cy="19" r="10"/></g><g fill="#ff7d94"><circle cx="8" cy="10" r="3.6"/><circle cx="24" cy="10" r="3.6"/><circle cx="16" cy="26" r="2.4"/></g><g fill="var(--eye)"><circle cx="12.5" cy="18" r="1.7"/><circle cx="19.5" cy="18" r="1.7"/></g></svg>Jumpymouse</a>
+<a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a>
+</nav>
+<div class="intro">
+<h1>Game and app development for Android, Linux and the web</h1>
+<div><p>Jumpymouse is a veteran-owned studio. We design, build and release software, from phone games to everyday tools.</p>
+<div class="acts"><a class="btn fill" href="#contact">Start a project</a><a class="btn" href="#work">See the work</a></div></div>
+</div></div></div>
+<div class="stage">
+<canvas id="game" role="img" aria-label="A mouse leaping over a mousetrap on a floor of cheese. Press Play to run and jump."></canvas>
+<div class="play"><span id="score" role="status"></span><button class="btn" id="jump" type="button">Play</button></div>
+</div>
+</header>
+
+<main>
+<style>
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 48px;align-items:end;margin-bottom:36px}
+.work{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:44px 28px}
+.work article{grid-column:span 2}.work article:nth-child(-n+2){grid-column:span 3}
+.work img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:18px;outline:1px solid light-dark(#321a4233,#ffffff2e);outline-offset:-1px}
+.work p{margin-top:8px}.meta{color:var(--soft);font-size:15px}
+.note{margin-top:36px;color:var(--soft);font-size:14px}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.work article,.work article:nth-child(-n+2){grid-column:1/-1}}
+</style>
+<section class="band" id="work"><div class="in">
+<div class="head"><h2>What we’re making</h2><p>Five projects of our own, each at a different stage on the way to release.</p></div>
+<div class="work">
+
+<article><img src="img/planet-tantrum.webp" width="1440" height="900" alt="Planet Tantrum title screen with a rocket circling a ringed planet, top scores and difficulty choices">
+<h3>Planet Tantrum</h3><p>A side-scrolling space shooter with three ships, homing missiles, enemy formations and black holes that throw you into another sector.</p><p class="meta">Android and web, free to play. Preparing for Google Play.</p></article>
+
+<article><img src="img/hollow-king.webp" width="1440" height="900" alt="Depths of the Hollow King: an armored fighter facing three kobolds in a torchlit corridor">
+<h3>Depths of the Hollow King</h3><p>A turn-based roguelike with one hero and 20 floors that get harder as you descend. The dungeon is generated fresh for every run.</p><p class="meta">Linux and Android, free and open source. In development.</p></article>
+
+<article><img src="img/gone-fishing.webp" width="1440" height="900" alt="Three phone screens from Gone Fishing: the title, waiting for a bite, and reeling in a fish">
+<h3>Gone Fishing</h3><p>A cozy game about fishing from the bank. Cast, wait, reel.</p><p class="meta">Android. In development.</p></article>
+
+<article><img src="img/perfect-roll.webp" width="1440" height="900" alt="Perfect Roll gear screen for a level 88 Sorceress, showing helm, amulet and weapon stats">
+<h3>Perfect Roll</h3><p>A gear tracker for Diablo II: Resurrected players. Log what each character wears and see which upgrades suit the build.</p><p class="meta">Android and web, free. In closed testing.</p></article>
+
+<article><img src="img/sysadmin.webp" width="1440" height="900" alt="Sysadmin at the End of the World: a terminal where the player finds and stops a runaway process">
+<h3>Sysadmin at the End of the World</h3><p>A story game played at the command line. You type real commands, and each new game tells a new story.</p><p class="meta">Linux. In development.</p></article>
+</div>
+<p class="note">Diablo II: Resurrected is a trademark of Blizzard Entertainment. Perfect Roll is not affiliated with or endorsed by Blizzard.</p>
+</div></section>
+
+<style>
+#services{background:#321a42;color:#fff}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 48px}
+dl div{border-top:2px solid #ffd23f;padding:20px 0 34px}
+dt{font:800 28px/1.1 Gabarito,sans-serif;color:#ffd23f}dd{margin:10px 0 0;max-width:52ch}
+@media(max-width:760px){dl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="services"><div class="in">
+<div class="head"><h2>What we can build for you</h2><p>Bring an idea, a prototype or a project that has stalled.</p></div>
+<dl>
+<div><dt>Android games</dt><dd>Phone games made in Godot, with touch controls, sound and difficulty tuned on real devices.</dd></div>
+<div><dt>Mobile and web apps</dt><dd>Trackers, tools and companion apps that work in a browser, on a phone or both.</dd></div>
+<div><dt>Linux desktop software</dt><dd>Games and applications packaged as Flatpaks, so they install cleanly across distributions.</dd></div>
+<div><dt>Release support</dt><dd>Store listings, privacy policies, tester groups and the Google Play closed-testing process.</dd></div>
+</dl>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px}
+.about p+p{margin-top:16px}.about div p{font-size:20px}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="about"><div class="in about">
+<h2>You work directly with the developer</h2>
+<div><p>Jumpymouse is run by Jim Lyle, a US Navy veteran with more than 30 years in IT. That career was spent keeping large Linux systems running for people who depended on them.</p>
+<p>The same habits go into the games and apps here: plan it, test it on real hardware, and fix what breaks. The person who answers your email is the person who writes the code.</p></div>
+</div></section>
+</main>
+
+<style>
+#contact{background:var(--sky)}
+.mail{display:block;font:800 clamp(27px,7.2vw,76px)/1.1 Gabarito,sans-serif;margin:22px 0 26px;text-decoration-thickness:.06em;text-underline-offset:.14em}
+footer{background:#321a42;color:#fff;padding:24px max(5vw,18px)}
+footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+</style>
+<section class="band" id="contact"><div class="in">
+<h2>Tell us what you want to build</h2>
+<a class="mail" href="mailto:jim@jumpymouse.com?subject=Project%20inquiry">jim@jumpymouse.com</a>
+<p>Include what it should do, which devices it’s for and any date you’re working toward.</p>
+<div class="acts"><button class="btn fill" id="copy" type="button">Copy email address</button></div>
+</div></section>
+<footer><div class="in"><span>© 2026 Jumpymouse LLC</span><span>Veteran-owned</span></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('game'),c=cv.getContext('2d'),btn=$('jump'),out=$('score'),T=Math.PI*2;
+let W=0,H=0,col={},mode='idle',y=112,v=0,dist=0,traps=[],n=0,next=0,last=0,raf=0;
+const probe=document.createElement('i');probe.hidden=true;document.body.append(probe);
+const colours=()=>{for(const k of['sky','hill','ground','hole','mouse','eye']){probe.style.color=`var(--${k})`;col[k]=getComputedStyle(probe).color}};
+const mx=()=>Math.max(92,W*.3),floor=()=>H-84;
+const el=(x,y,a,b,f,r=0)=>{c.fillStyle=f;c.beginPath();c.ellipse(x,y,a,b,r,0,T);c.fill()};
+const line=(w,s,f)=>{c.strokeStyle=s;c.lineWidth=w;c.lineCap='round';c.beginPath();f();c.stroke()};
+function mouse(x,g,h,t){
+  const air=h>2,k=air?0:Math.sin(t/26)*9;
+  c.globalAlpha=.22;el(x,g+3,36-Math.min(h,140)*.1,5,'#321a42');c.globalAlpha=1;
+  c.save();c.translate(x,g-h-30);if(air)c.rotate(Math.max(-.32,Math.min(.3,v/2200))-(mode==='idle'?.16:0));
+  line(5,'#ff7d94',()=>{c.moveTo(-30,6);c.bezierCurveTo(-62,18,-66,-26,-98,-12)});
+  if(air){line(9,col.mouse,()=>{c.moveTo(-20,12);c.lineTo(-42,26);c.moveTo(18,12);c.lineTo(38,20)})}
+  else line(9,col.mouse,()=>{c.moveTo(-18,12);c.lineTo(-18+k,26);c.moveTo(14,12);c.lineTo(14-k,26)});
+  el(-6,0,34,23,col.mouse,-.1);el(30,-14,22,17,col.mouse,.22);
+  el(16,-34,15,17,col.mouse,-.3);el(16,-33,8.5,10,'#ff7d94',-.3);
+  el(52,-8,4.5,4,'#ff7d94');el(36,-18,4,4.6,col.eye);
+  line(1.6,col.mouse,()=>{c.moveTo(46,-4);c.lineTo(62,2);c.moveTo(46,-6);c.lineTo(64,-7)});
+  c.restore();
+}
+function trap(x,g){
+  c.fillStyle='#8a4b2c';c.fillRect(x-32,g-9,64,9);c.fillStyle='#c98650';c.fillRect(x-32,g-12,64,6);
+  line(4,'#7b7488',()=>{c.moveTo(x-20,g-12);c.lineTo(x-26,g-38);c.lineTo(x-6,g-38);c.lineTo(x,g-12)});
+  c.fillStyle='#fff3b8';c.beginPath();c.moveTo(x+6,g-12);c.lineTo(x+28,g-12);c.lineTo(x+28,g-27);c.fill();
+}
+function draw(){
+  const g=floor();c.fillStyle=col.sky;c.fillRect(0,0,W,H);
+  c.fillStyle=col.hill;c.beginPath();c.moveTo(0,H);
+  for(let x=0;x<=W+12;x+=12){const p=x+dist*.25;c.lineTo(x,g-46-Math.sin(p/150)*30-Math.sin(p/67)*9)}
+  c.lineTo(W,H);c.fill();
+  c.fillStyle=col.ground;c.fillRect(0,g,W,H-g);
+  c.save();c.beginPath();c.rect(0,g,W,H-g);c.clip();
+  const s=190,o=dist%s,b=Math.floor(dist/s);
+  for(let i=-1;i<W/s+2;i++){const q=i+b,x=i*s-o;el(x+40,g+30+(q%3)*9,20,13,col.hole);el(x+120,g+62-(q%2)*12,30,17,col.hole);el(x+160,g+16,8,5,col.hole)}
+  c.restore();
+  traps.forEach(t=>trap(t.x,g));mouse(mx(),g,y,dist);
+}
+function idle(){traps=[{x:mx()+6}]}
+function size(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);if(mode==='idle')idle();draw()}
+const say=()=>out.textContent=n+(n===1?' trap cleared':' traps cleared');
+function step(now){
+  const dt=Math.min(.034,(now-last)/1000);last=now;
+  const sp=290+Math.min(n*9,190),dx=sp*dt;dist+=dx;
+  v+=1900*dt;y-=v*dt;if(y<0){y=0;v=0}
+  next-=dx;if(next<0){traps.push({x:W+50});next=sp*(1.15+Math.random()*1.1)}
+  for(const t of traps){t.x-=dx;
+    if(!t.ok&&t.x<mx()-60){t.ok=1;n++;say()}
+    if(Math.abs(t.x-mx())<50&&y<22){mode='over';btn.textContent='Play again';out.textContent='Snap! '+n+' cleared'}}
+  traps=traps.filter(t=>t.x>-60);draw();
+  raf=mode==='run'?requestAnimationFrame(step):0;
+}
+function act(){
+  if(mode==='run'){if(y<3)v=-790;return}
+  mode='run';traps=[];n=0;v=0;next=260;say();btn.textContent='Jump';last=performance.now();
+  if(!raf)raf=requestAnimationFrame(step);
+}
+cv.addEventListener('pointerdown',act);
+btn.addEventListener('pointerdown',act);
+btn.addEventListener('click',e=>{if(e.detail===0)act()});
+btn.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)act()}});
+btn.addEventListener('keyup',e=>{if(e.key===' ')e.preventDefault()});
+const stop=()=>{if(mode==='run'){cancelAnimationFrame(raf);raf=0;mode='over';btn.textContent='Play again'}};
+document.addEventListener('visibilitychange',()=>document.hidden&&stop());
+const seen=new IntersectionObserver(e=>{if(!e[0].isIntersecting)stop()});seen.observe(cv);
+const theme=()=>{colours();draw()};
+const sized=new ResizeObserver(size);colours();size();sized.observe(cv);
+const themed=new MutationObserver(theme);themed.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);
+$('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('jim@jumpymouse.com');b.textContent='Email address copied'}catch{b.textContent='Select the address above to copy it'}setTimeout(()=>b.textContent='Copy email address',2500)});
+}
+</script>
+</body>
+</html>
