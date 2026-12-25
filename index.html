@@ -65,15 +65,14 @@ canvas{display:block;width:100%;height:clamp(270px,38vh,360px);cursor:pointer;to
 <main>
 <style>
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 48px;align-items:end;margin-bottom:36px}
-.work{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:44px 28px}
-.work article{grid-column:span 2}.work article:nth-child(-n+2){grid-column:span 3}
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 28px}
 .work img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:18px;outline:1px solid light-dark(#321a4233,#ffffff2e);outline-offset:-1px}
 .work p{margin-top:8px}.meta{color:var(--soft);font-size:15px}
 .note{margin-top:36px;color:var(--soft);font-size:14px}
-@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.work article,.work article:nth-child(-n+2){grid-column:1/-1}}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}.work{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="work"><div class="in">
-<div class="head"><h2>What we’re making</h2><p>Five projects of our own, each at a different stage on the way to release.</p></div>
+<div class="head"><h2>What we’re making</h2><p>Six projects of our own, each at a different stage on the way to release.</p></div>
 <div class="work">
 
 <article><img src="img/planet-tantrum.webp" width="1440" height="900" alt="Planet Tantrum title screen with a rocket circling a ringed planet, top scores and difficulty choices">
@@ -90,6 +89,9 @@ canvas{display:block;width:100%;height:clamp(270px,38vh,360px);cursor:pointer;to
 
 <article><img src="img/sysadmin.webp" width="1440" height="900" alt="Sysadmin at the End of the World: a terminal where the player finds and stops a runaway process">
 <h3>Sysadmin at the End of the World</h3><p>A story game played at the command line. You type real commands, and each new game tells a new story.</p><p class="meta">Linux. In development.</p></article>
+
+<article><img src="img/bit-by-bit.webp" width="1440" height="900" alt="Three phone screens from Bit by Bit: the tile board, earning a star, and the rewards list">
+<h3>Bit by Bit</h3><p>A weight tracker where every pound you lose turns over a tile. Weigh in once a week, choose a reward for every fifth tile, and keep your log on your phone.</p><p class="meta">Android. In testing.</p></article>
 </div>
 <p class="note">Diablo II: Resurrected is a trademark of Blizzard Entertainment. Perfect Roll is not affiliated with or endorsed by Blizzard.</p>
 </div></section>
